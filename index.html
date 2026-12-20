@@ -17,8 +17,10 @@
   .cats { font-size: 0.95em; }
   .btn { display: inline-block; background: #0071e3; color: #fff; text-decoration: none; padding: 8px 16px; border-radius: 980px; font-size: 0.95em; font-weight: 500; }
   .btn.soon { background: #8e8e93; pointer-events: none; }
-  .links { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
-  .links.sub { margin-top: 16px; padding-top: 12px; border-top: 1px solid rgba(128,128,128,0.25); gap: 18px; }
+  .links { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
+  .store { display: flex; flex-direction: column; align-items: center; gap: 8px; }
+  .store .btn { width: 170px; text-align: center; box-sizing: border-box; }
+  .sublinks { display: flex; gap: 16px; }
   .links a.plain { color: #0071e3; text-decoration: none; font-size: 0.95em; }
   footer { margin-top: 36px; font-size: 0.85em; color: #8e8e93; }
 </style>
@@ -31,13 +33,14 @@
     <h2>🎅 Santa's Long Night</h2>
     <p>A one-tap Christmas game. Fly Santa's sleigh over a snowy town and drop presents down the chimneys, but skip the houses with a fire going.</p>
     <div class="links">
-      <a class="btn" href="https://apps.apple.com/us/app/santas-long-night/id6842242959">Get it for iPhone</a>
-      <a class="btn" href="https://play.google.com/store/apps/details?id=com.alexgleyzer.santaslongnight">Get it for Android</a>
-    </div>
-    <div class="links sub">
-      <a class="plain" href="/santaslongnight/support.html">Support</a>
-      <a class="plain" href="/santaslongnight/privacy.html">Privacy (iPhone)</a>
-      <a class="plain" href="/santaslongnight/privacy-android.html">Privacy (Android)</a>
+      <div class="store">
+        <a class="btn" href="https://apps.apple.com/us/app/santas-long-night/id6842242959">Get it for iPhone</a>
+        <div class="sublinks"><a class="plain" href="/santaslongnight/support.html">Support</a><a class="plain" href="/santaslongnight/privacy.html">Privacy</a></div>
+      </div>
+      <div class="store">
+        <a class="btn" href="https://play.google.com/store/apps/details?id=com.alexgleyzer.santaslongnight">Get it for Android</a>
+        <div class="sublinks"><a class="plain" href="/santaslongnight/support.html">Support</a><a class="plain" href="/santaslongnight/privacy-android.html">Privacy</a></div>
+      </div>
     </div>
   </div>
 
@@ -45,11 +48,10 @@
     <h2>✏️ Text Shop</h2>
     <p>Edit the words in any photo. Tap text to change it and Text Shop matches the original font, or erase and move text. Everything happens on your iPhone.</p>
     <div class="links">
-      <a class="btn" href="https://apps.apple.com/us/app/text-shop/id6838250269">Get it for iPhone</a>
-    </div>
-    <div class="links sub">
-      <a class="plain" href="/textshop/support.html">Support</a>
-      <a class="plain" href="/textshop/privacy.html">Privacy</a>
+      <div class="store">
+        <a class="btn" href="https://apps.apple.com/us/app/text-shop/id6838250269">Get it for iPhone</a>
+        <div class="sublinks"><a class="plain" href="/textshop/support.html">Support</a><a class="plain" href="/textshop/privacy.html">Privacy</a></div>
+      </div>
     </div>
   </div>
 
@@ -57,11 +59,10 @@
     <h2>🦖 Dino Rampage</h2>
     <p>Charge and lunge through 60 levels of monsters and obstacles as an unstoppable dinosaur, jumping to stomp enemies and unleashing superpowers like Laser Breath and Rampage.</p>
     <div class="links">
-      <a class="btn" href="https://apps.apple.com/us/app/dino-rampage/id6834242761">Get it for iPhone</a>
-    </div>
-    <div class="links sub">
-      <a class="plain" href="/dinorampage/support.html">Support</a>
-      <a class="plain" href="/dinorampage/privacy.html">Privacy</a>
+      <div class="store">
+        <a class="btn" href="https://apps.apple.com/us/app/dino-rampage/id6834242761">Get it for iPhone</a>
+        <div class="sublinks"><a class="plain" href="/dinorampage/support.html">Support</a><a class="plain" href="/dinorampage/privacy.html">Privacy</a></div>
+      </div>
     </div>
   </div>
 
@@ -70,11 +71,10 @@
     <p>A one-tap cat runner. Flip between the floor and the ceiling, dodge hazards, beat the bosses and unlock a whole collection of cute cats.</p>
     <p class="cats">The game stars my real cats: Miso, Mocha, Bluey, Batman, Tigger and Bingo.</p>
     <div class="links">
-      <a class="btn" id="flipcat-link" href="https://apps.apple.com/us/app/flipcatdash/id6834040575">Get it for iPhone</a>
-    </div>
-    <div class="links sub">
-      <a class="plain" href="/flipcatdash/support.html">Support</a>
-      <a class="plain" href="/flipcatdash/privacy.html">Privacy</a>
+      <div class="store">
+        <a class="btn" id="flipcat-link" href="https://apps.apple.com/us/app/flipcatdash/id6834040575">Get it for iPhone</a>
+        <div class="sublinks"><a class="plain" href="/flipcatdash/support.html">Support</a><a class="plain" href="/flipcatdash/privacy.html">Privacy</a></div>
+      </div>
     </div>
   </div>
 
