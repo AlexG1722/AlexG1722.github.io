@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Santa's Long Night – a one-tap Christmas game for iPhone and Android</title>
+<meta name="description" content="Santa's Long Night: fly Santa's sleigh over a snowy town and tap to drop presents down the chimneys. Free on the App Store and Google Play.">
+<meta property="og:title" content="Santa's Long Night">
+<meta property="og:description" content="A one-tap Christmas game. Drop presents down the chimneys, watch the wind, chase PERFECTs. Free for iPhone and Android.">
+<meta property="og:image" content="https://alexg1722.github.io/santaslongnight/og.jpg">
+<meta property="og:url" content="https://alexg1722.github.io/santaslongnight/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="apple-itunes-app" content="app-id=6842242959">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+  :root { --ink: #f3f1ea; --gold: #ffd152; --night: #0b1030; --mint: #7fe0a0; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+         background: var(--night); color: var(--ink); line-height: 1.55; }
+  a { color: var(--gold); }
+
+  /* hero: the game's own night sky, the sleigh flying across, snow along the bottom */
+  .hero { position: relative; overflow: hidden; text-align: center; padding: 48px 20px 70px;
+          background: url(sky.jpg) center / cover no-repeat, var(--night); }
+  .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 64px;
+                 background: url(snow.webp) center top / 1400px auto repeat-x; }
+  .icon { width: 112px; height: 112px; border-radius: 25px; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+  .kicker { margin: 18px 0 0; font-weight: 800; letter-spacing: .5em; font-size: 1rem; opacity: .92; }
+  h1 { margin: 0; font-size: clamp(3rem, 12vw, 4.6rem); line-height: 1; font-weight: 900;
+       background: linear-gradient(#fff6c8, var(--gold) 55%, #e0a21f); -webkit-background-clip: text;
+       background-clip: text; color: transparent; text-shadow: 0 0 28px rgba(255,209,82,.35); }
+  .note { position: relative; z-index: 1; max-width: 460px; margin: 18px auto 0; padding: 14px 18px;
+          border-radius: 16px; background: rgba(8,12,40,.55); border: 1px solid rgba(255,209,82,.35);
+          font-size: 1.02rem; }
+  .note p { margin: 0 0 6px; }
+  .note .sig { margin: 4px 0 0; text-align: right; color: var(--gold); font-weight: 800; }
+  .tagline { margin: 14px auto 0; max-width: 460px; font-size: 1.1rem; opacity: .95; }
+
+  .stores { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 26px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 14px;
+         text-decoration: none; font-weight: 700; font-size: 1rem; color: #111; background: #fff;
+         box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+  .btn small { display: block; font-weight: 600; font-size: .72rem; opacity: .7; line-height: 1.1; }
+  .btn span { text-align: left; line-height: 1.15; }
+  .btn svg { width: 24px; height: 24px; flex: none; }
+  .btn.ghost { background: rgba(255,255,255,.1); color: var(--ink); box-shadow: none;
+               border: 1px solid rgba(255,255,255,.3); }
+
+  .team { position: relative; z-index: 1; width: 520px; max-width: 100%; aspect-ratio: 520 / 215; margin: 22px auto 0;
+          pointer-events: none; animation: bob 3s ease-in-out infinite; }
+  .team img { position: absolute; bottom: 0; }
+  .team .sleigh { left: 4%; width: 46%; }
+  .team .deer { left: 54%; width: 40%; bottom: 26%; }
+  @keyframes bob { 50% { transform: translateY(-8px); } }
+
+  main { max-width: 760px; margin: 0 auto; padding: 36px 20px 20px; }
+  h2 { color: var(--gold); font-size: 1.5rem; margin: 34px 0 14px; text-align: center; }
+  .features { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width: 600px) { .features { grid-template-columns: 1fr; } }
+  .card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); border-radius: 18px; padding: 18px; }
+  .card h3 { margin: 0 0 6px; font-size: 1.05rem; color: var(--mint); }
+  .card p { margin: 0; font-size: .95rem; opacity: .9; }
+  .emoji { font-size: 1.6rem; }
+
+  .share { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: center; margin-top: 10px; }
+  .share img { width: 100%; border-radius: 18px; box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+  .share ul { margin: 0; padding-left: 20px; }
+  .share li { margin-bottom: 8px; }
+  @media (max-width: 600px) { .share { grid-template-columns: 1fr; } }
+
+  .cta { text-align: center; margin: 40px 0 10px; }
+  footer { text-align: center; padding: 30px 20px 44px; font-size: .9rem; opacity: .8; }
+  footer a { margin: 0 8px; }
+  @media (prefers-reduced-motion: reduce) { .team { animation: none; } }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img class="icon" src="icon.png" alt="Santa's Long Night app icon">
+  <p class="kicker">SANTA'S</p>
+  <h1>Long Night</h1>
+  <div class="note">
+    <p>Thanks for stopping by! I hope you have a wonderful Christmas and a happy New Year. 🎄</p>
+    <p>Here's the Christmas game I made. It's available on both iPhone and Android.</p>
+    <p class="sig">— firelord69</p>
+  </div>
+  <p class="tagline">A one-tap Christmas game. Fly Santa's sleigh over a snowy town and drop presents down the chimneys before the night is over.</p>
+
+  <div class="stores">
+    <a class="btn" href="https://apps.apple.com/us/app/santas-long-night/id6842242959">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.1 2.5-1.8 3.1-.5 7.6 1.3 10.1.8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4 1-1.4 1.4-2.7 1.4-2.8-.1 0-2.5-1-2.5-4.2zM14 5.3c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>
+      <span><small>Download on the</small>App Store</span>
+    </a>
+    <a class="btn" href="https://play.google.com/store/apps/details?id=com.alexgleyzer.santaslongnight">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3.6 1.8 13.4 12 3.6 22.2c-.3-.2-.5-.6-.5-1V2.8c0-.4.2-.8.5-1z"/><path fill="#fbbc04" d="m16.7 15.3-3.3-3.3 3.3-3.3 3.8 2.2c1.1.6 1.1 1.6 0 2.2z"/><path fill="#ea4335" d="M13.4 12 3.6 22.2c.4.3.9.3 1.5 0l11.6-6.9z"/><path fill="#4285f4" d="M16.7 8.7 5.1 1.8c-.6-.3-1.1-.3-1.5 0L13.4 12z"/></svg>
+      <span><small>Get it on</small>Google Play</span>
+    </a>
+  </div>
+
+  <div class="team" aria-hidden="true">
+    <img class="sleigh" src="santa_sleigh.webp" alt="">
+    <img class="deer" src="reindeer.webp" alt="">
+  </div>
+</header>
+
+<main>
+  <h2>How it plays</h2>
+  <div class="features">
+    <div class="card"><div class="emoji">🎁</div><h3>Tap to drop</h3><p>The sleigh flies on its own. Tap anywhere to drop a present and land it in a chimney.</p></div>
+    <div class="card"><div class="emoji">🌬️</div><h3>Watch the wind</h3><p>Gusts push presents sideways. Drop a little early or late to make up for it.</p></div>
+    <div class="card"><div class="emoji">🔥</div><h3>Skip the fires</h3><p>Houses with a fire going are off limits. Miss two houses in a row and you lose a heart.</p></div>
+    <div class="card"><div class="emoji">⭐</div><h3>Chase PERFECTs</h3><p>Hit the middle of the chimney for big points. Five perfects without a miss: WOW!</p></div>
+  </div>
+
+  <h2>Rank up and share it</h2>
+  <div class="share">
+    <img src="share-card.jpg" alt="A shared score card showing 1208 points and the Sleigh Master rank" loading="lazy">
+    <ul>
+      <li>Build combos for up to <b>5×</b> points</li>
+      <li>Climb from <b>Elf in Training</b> to <b>Legend of the North Pole</b></li>
+      <li>Unlock the <b>golden sleigh</b> and rainbow trail at 500</li>
+      <li>Turn on the <b>Perfect counter</b> to track your PERFECTs</li>
+      <li>Share your score card with friends and dare them to beat it</li>
+    </ul>
+  </div>
+
+  <div class="cta">
+    <a class="btn ghost" href="/">See my other apps and games →</a>
+  </div>
+</main>
+
+<footer>
+  <a href="support.html">Support</a> ·
+  <a href="privacy.html">Privacy (iPhone)</a> ·
+  <a href="privacy-android.html">Privacy (Android)</a>
+  <p>Made by Alex Gleyzer</p>
+</footer>
+
+</body>
+</html>
