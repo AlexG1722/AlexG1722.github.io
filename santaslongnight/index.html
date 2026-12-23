@@ -39,7 +39,7 @@
 
   .stores { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 22px; }
   .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 24px; border-radius: 16px;
-         text-decoration: none; font-weight: 800; font-size: 1.12rem; min-width: 200px; justify-content: center; color: #111; background: #fff;
+         text-decoration: none; font-weight: 800; font-size: 1.12rem; min-width: 280px; justify-content: center; color: #111; background: #fff;
          box-shadow: 0 6px 18px rgba(0,0,0,.35); }
   .btn small { display: block; font-weight: 600; font-size: .72rem; opacity: .7; line-height: 1.1; }
   .btn span { text-align: left; line-height: 1.15; }
@@ -56,7 +56,7 @@
   .team .deer2 { left: 69%; bottom: 30%; }
   @keyframes bob { 50% { transform: translateY(-8px); } }
 
-  main { max-width: 760px; margin: 0 auto; padding: 36px 20px 20px; }
+  main { max-width: 760px; margin: 0 auto; padding: 22px 20px 0; }
   h2 { color: var(--gold); font-size: 1.5rem; margin: 34px 0 14px; text-align: center; }
   .features { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   @media (max-width: 600px) { .features { grid-template-columns: 1fr; } }
@@ -71,8 +71,8 @@
   .share li { margin-bottom: 8px; }
   @media (max-width: 600px) { .share { grid-template-columns: 1fr; } }
 
-  .cta { text-align: center; margin: 40px 0 10px; }
-  footer { text-align: center; padding: 30px 20px 44px; font-size: .9rem; opacity: .8; }
+  .cta { text-align: center; margin: 4px 0 0; }
+  footer { text-align: center; padding: 18px 20px 30px; font-size: .9rem; opacity: .8; }
   footer a { margin: 0 8px; }
   @media (prefers-reduced-motion: reduce) { .team { animation: none; } }
 </style>
@@ -87,11 +87,11 @@
   <div class="stores">
     <a class="btn" href="https://apps.apple.com/us/app/santas-long-night/id6842242959">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.1 2.5-1.8 3.1-.5 7.6 1.3 10.1.8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4 1-1.4 1.4-2.7 1.4-2.8-.1 0-2.5-1-2.5-4.2zM14 5.3c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>
-      <span><small>Download on the</small>App Store</span>
+      <span>Download for iPhone/iPad</span>
     </a>
     <a class="btn" href="https://play.google.com/store/apps/details?id=com.alexgleyzer.santaslongnight">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3.6 1.8 13.4 12 3.6 22.2c-.3-.2-.5-.6-.5-1V2.8c0-.4.2-.8.5-1z"/><path fill="#fbbc04" d="m16.7 15.3-3.3-3.3 3.3-3.3 3.8 2.2c1.1.6 1.1 1.6 0 2.2z"/><path fill="#ea4335" d="M13.4 12 3.6 22.2c.4.3.9.3 1.5 0l11.6-6.9z"/><path fill="#4285f4" d="M16.7 8.7 5.1 1.8c-.6-.3-1.1-.3-1.5 0L13.4 12z"/></svg>
-      <span><small>Get it on</small>Google Play</span>
+      <span>Download for Android</span>
     </a>
   </div>
 
@@ -110,38 +110,6 @@
 </header>
 
 <main>
-  <h2>How it plays</h2>
-  <div class="features">
-    <div class="card"><div class="emoji">🎁</div><h3>Tap to drop</h3><p>The sleigh flies on its own. Tap anywhere to drop a present and land it in a chimney.</p></div>
-    <div class="card"><div class="emoji">🌬️</div><h3>Watch the wind</h3><p>Gusts push presents sideways. Drop a little early or late to make up for it.</p></div>
-    <div class="card"><div class="emoji">🔥</div><h3>Skip the fires</h3><p>Houses with a fire going are off limits. Miss two houses in a row and you lose a heart.</p></div>
-    <div class="card"><div class="emoji">⭐</div><h3>Chase PERFECTs</h3><p>Hit the middle of the chimney for big points. Five perfects without a miss: WOW!</p></div>
-  </div>
-
-  <h2>Rank up and share it</h2>
-  <div class="share">
-    <img src="share-card.jpg" alt="A shared score card showing 1208 points and the Sleigh Master rank" loading="lazy">
-    <ul>
-      <li>Build combos for up to <b>5×</b> points</li>
-      <li>Climb from <b>Elf in Training</b> to <b>Legend of the North Pole</b></li>
-      <li>Unlock the <b>golden sleigh</b> and rainbow trail at 500</li>
-      <li>Turn on the <b>Perfect counter</b> to track your PERFECTs</li>
-      <li>Share your score card with friends and dare them to beat it</li>
-    </ul>
-  </div>
-
-  <h2>Get it free</h2>
-  <div class="stores">
-    <a class="btn" href="https://apps.apple.com/us/app/santas-long-night/id6842242959">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.1 2.5-1.8 3.1-.5 7.6 1.3 10.1.8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4 1-1.4 1.4-2.7 1.4-2.8-.1 0-2.5-1-2.5-4.2zM14 5.3c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>
-      <span><small>Download on the</small>App Store</span>
-    </a>
-    <a class="btn" href="https://play.google.com/store/apps/details?id=com.alexgleyzer.santaslongnight">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#34a853" d="M3.6 1.8 13.4 12 3.6 22.2c-.3-.2-.5-.6-.5-1V2.8c0-.4.2-.8.5-1z"/><path fill="#fbbc04" d="m16.7 15.3-3.3-3.3 3.3-3.3 3.8 2.2c1.1.6 1.1 1.6 0 2.2z"/><path fill="#ea4335" d="M13.4 12 3.6 22.2c.4.3.9.3 1.5 0l11.6-6.9z"/><path fill="#4285f4" d="M16.7 8.7 5.1 1.8c-.6-.3-1.1-.3-1.5 0L13.4 12z"/></svg>
-      <span><small>Get it on</small>Google Play</span>
-    </a>
-  </div>
-
   <div class="cta">
     <a class="btn ghost" href="/">See my other apps and games →</a>
   </div>
