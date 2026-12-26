@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Santa's Long Night – a one-tap Christmas game for iPhone and Android</title>
-<meta name="description" content="Santa's Long Night: fly Santa's sleigh over a snowy town and tap to drop presents down the chimneys. Free on the App Store and Google Play.">
-<meta property="og:title" content="Santa's Long Night">
-<meta property="og:description" content="A one-tap Christmas game. Drop presents down the chimneys, watch the wind, chase PERFECTs. Free for iPhone and Android.">
-<meta property="og:image" content="https://alexg1722.github.io/santaslongnight/og.jpg">
+<title>Santa's Long Night: New Year's Edition – a one-tap party game for iPhone and Android</title>
+<meta name="description" content="Ring in the New Year with Santa! Fly over a snowy town, tap to drop party poppers down the chimneys and light up the sky with fireworks. Free on the App Store and Google Play.">
+<meta property="og:title" content="🎆 Santa's Long Night: New Year's Edition">
+<meta property="og:description" content="Drop party poppers down the chimneys, light up the sky and challenge a friend. Free for iPhone and Android.">
+<meta property="og:image" content="https://alexg1722.github.io/santaslongnight/og-newyear-home.jpg">
 <meta property="og:url" content="https://alexg1722.github.io/santaslongnight/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="apple-itunes-app" content="app-id=6842242959">
-<link rel="icon" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon-newyear.png">
+<link rel="apple-touch-icon" href="icon-newyear.png">
 <style>
   :root { --ink: #f3f1ea; --gold: #ffd152; --night: #0b1030; --mint: #7fe0a0; }
   * { box-sizing: border-box; }
@@ -22,12 +22,15 @@
 
   /* hero: the game's own night sky, the sleigh flying across, snow along the bottom */
   .hero { position: relative; overflow: hidden; text-align: center; padding: 48px 20px 70px;
-          background: url(sky.jpg) center / cover no-repeat, var(--night); }
+          background: url(fireworks.svg) center top / 1400px auto no-repeat,
+                      linear-gradient(rgba(52,12,104,.88), rgba(38,16,104,.55) 60%, rgba(38,16,104,.2)),
+                      url(sky.jpg) center / cover no-repeat, var(--night); }
   .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 64px;
                  background: url(snow.webp) center top / 1400px auto repeat-x; }
   .icon { width: 112px; height: 112px; border-radius: 25px; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
   .kicker { margin: 18px 0 0; font-weight: 800; letter-spacing: .5em; font-size: 1rem; opacity: .92; }
-  h1 { margin: 0; font-size: clamp(3rem, 12vw, 4.6rem); line-height: 1; font-weight: 900;
+  /* the extra line height keeps the bottoms of the g's: the gold only fills the line's own box */
+  h1 { margin: -.06em 0 -.1em; padding-bottom: .1em; font-size: clamp(3rem, 12vw, 4.6rem); line-height: 1.12; font-weight: 900;
        background: linear-gradient(#fff6c8, var(--gold) 55%, #e0a21f); -webkit-background-clip: text;
        background-clip: text; color: transparent; text-shadow: 0 0 28px rgba(255,209,82,.35); }
   .note { position: relative; z-index: 1; max-width: 460px; margin: 18px auto 0; padding: 14px 18px;
@@ -47,7 +50,7 @@
   .btn.ghost { background: rgba(255,255,255,.1); color: var(--ink); box-shadow: none;
                border: 1px solid rgba(255,255,255,.3); }
 
-  .team { position: relative; z-index: 1; width: 640px; max-width: 100%; aspect-ratio: 640 / 200; margin: 34px auto 0;
+  .team { position: relative; z-index: 1; width: 640px; max-width: 100%; aspect-ratio: 640 / 200; margin: 72px auto 0;
           pointer-events: none; animation: bob 3s ease-in-out infinite; }
   .team img { position: absolute; bottom: 0; }
   .team .sleigh { left: 0; width: 36%; }
@@ -75,14 +78,21 @@
   footer { text-align: center; padding: 18px 20px 30px; font-size: .9rem; opacity: .8; }
   footer a { margin: 0 8px; }
   @media (prefers-reduced-motion: reduce) { .team { animation: none; } }
+  .edition { margin: 10px 0 0; font-weight: 900; font-size: 1.35rem; letter-spacing: .06em; text-transform: uppercase;
+             text-shadow: 0 0 14px #ff2896, 0 0 4px rgba(255,40,150,.8); }
+  .countdown { margin: 6px 0 0; min-height: 1.55em; font-weight: 800; letter-spacing: .06em; color: var(--gold);
+               font-variant-numeric: tabular-nums; }
+  .soon { margin: 14px auto 0; max-width: 460px; font-size: .95rem; font-weight: 600; opacity: .92; }
 </style>
 </head>
 <body>
 
 <header class="hero">
-  <img class="icon" src="icon.png" alt="Santa's Long Night app icon">
+  <img class="icon" src="icon-newyear.png" alt="Santa's Long Night app icon">
   <p class="kicker">SANTA'S</p>
   <h1>Long Night</h1>
+  <p class="edition">New Year's Edition</p>
+  <p class="countdown" id="countdown"></p>
   <div class="stores">
     <a class="btn" href="https://apps.apple.com/us/app/santas-long-night/id6842242959">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9-.8 0-2-.9-3.3-.9-1.7 0-3.3 1-4.1 2.5-1.8 3.1-.5 7.6 1.3 10.1.8 1.2 1.8 2.6 3.1 2.5 1.2 0 1.7-.8 3.2-.8s1.9.8 3.2.8c1.3 0 2.2-1.2 3-2.4 1-1.4 1.4-2.7 1.4-2.8-.1 0-2.5-1-2.5-4.2zM14 5.3c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1 .1 2.1-.6 2.8-1.4z"/></svg>
@@ -93,18 +103,20 @@
       <span>Download for Android</span>
     </a>
   </div>
+  <!-- iPhone 1.4 is waiting for Apple: delete this line once it is on the App Store -->
+  <p class="soon">New Year's Edition is out now on Android and coming very soon to iPhone.</p>
 
   <div class="note">
-    <p>Thanks for stopping by! I hope you have a wonderful Christmas and a happy New Year. 🎄</p>
-    <p>Tap above to download the free Christmas game I made. There are no in-app purchases, and it's available for both iPhone and Android.</p>
+    <p>Thanks for stopping by! I hope you have a happy New Year. 🎆</p>
+    <p>Tap above to download the free game I made. There are no in-app purchases, and it's available for both iPhone and Android.</p>
     <p class="sig">— firelord69</p>
   </div>
 
 
   <div class="team" aria-hidden="true">
-    <img class="sleigh" src="santa_sleigh.webp" alt="">
-    <img class="deer deer1" src="reindeer.webp" alt="">
-    <img class="deer deer2" src="reindeer.webp" alt="">
+    <img class="sleigh" src="sleigh-newyear.webp" alt="">
+    <img class="deer deer1" src="reindeer-newyear.webp" alt="">
+    <img class="deer deer2" src="reindeer-newyear.webp" alt="">
   </div>
 </header>
 
@@ -120,5 +132,20 @@
   <a href="privacy-android.html">Privacy (Android)</a>
 </footer>
 
+<script>
+  // Same line as in the game: a countdown in the last week of December, a greeting in the first of January.
+  function line(now) {
+    var year = now.getFullYear(), month = now.getMonth(), day = now.getDate();
+    if (month === 0 && day <= 7) return "HAPPY NEW YEAR " + year + "!";
+    if (month !== 11 || day < 25) return "";
+    var left = Math.ceil((new Date(year + 1, 0, 1) - now) / 1000);
+    function two(n) { return String(n).padStart(2, "0"); }
+    var clock = two(Math.floor(left % 86400 / 3600)) + ":" + two(Math.floor(left % 3600 / 60)) + ":" + two(left % 60);
+    return "NEW YEAR IN " + (left >= 86400 ? Math.floor(left / 86400) + "d " : "") + clock;
+  }
+  function tick() { document.getElementById("countdown").textContent = line(new Date()); }
+  tick();
+  setInterval(tick, 1000);
+</script>
 </body>
 </html>

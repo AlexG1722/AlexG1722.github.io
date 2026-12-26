@@ -21,14 +21,15 @@
 
   /* hero: the game's own night sky, the sleigh flying across, snow along the bottom */
   .hero { position: relative; overflow: hidden; text-align: center; padding: 48px 20px 70px;
-          background: url(fireworks.webp) center top / 1400px auto no-repeat,
+          background: url(fireworks.svg) center top / 1400px auto no-repeat,
                       linear-gradient(rgba(52,12,104,.88), rgba(38,16,104,.55) 60%, rgba(38,16,104,.2)),
                       url(sky.jpg) center / cover no-repeat, var(--night); }
   .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 64px;
                  background: url(snow.webp) center top / 1400px auto repeat-x; }
   .icon { width: 112px; height: 112px; border-radius: 25px; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
   .kicker { margin: 18px 0 0; font-weight: 800; letter-spacing: .5em; font-size: 1rem; opacity: .92; }
-  h1 { margin: 0; font-size: clamp(3rem, 12vw, 4.6rem); line-height: 1; font-weight: 900;
+  /* the extra line height keeps the bottoms of the g's: the gold only fills the line's own box */
+  h1 { margin: -.06em 0 -.1em; padding-bottom: .1em; font-size: clamp(3rem, 12vw, 4.6rem); line-height: 1.12; font-weight: 900;
        background: linear-gradient(#fff6c8, var(--gold) 55%, #e0a21f); -webkit-background-clip: text;
        background-clip: text; color: transparent; text-shadow: 0 0 28px rgba(255,209,82,.35); }
   .note { position: relative; z-index: 1; max-width: 460px; margin: 18px auto 0; padding: 14px 18px;
