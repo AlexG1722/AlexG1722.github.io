@@ -3,15 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>You've been challenged! – Santa's Long Night</title>
-<meta name="description" content="A friend challenges you to 60 seconds of Santa's Long Night. Can you beat their score?">
+<title>You've been challenged! – Santa's Long Night: New Year's Edition</title>
+<meta name="description" content="A friend challenges you to 60 seconds of Santa's Long Night: New Year's Edition. Can you beat their score?">
 <meta name="robots" content="noindex">
-<meta property="og:title" content="You've been challenged!">
-<meta property="og:description" content="60 seconds of Santa's Long Night. Can you beat my score?">
-<meta property="og:image" content="https://alexg1722.github.io/santaslongnight/og.jpg">
+<meta property="og:title" content="🎆 You've been challenged!">
+<meta property="og:description" content="60 seconds of Santa's Long Night: New Year's Edition. Can you beat my score?">
+<meta property="og:image" content="https://alexg1722.github.io/santaslongnight/og-newyear.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="icon" href="icon.png">
-<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" href="icon-newyear.png">
+<link rel="apple-touch-icon" href="icon-newyear.png">
 <style>
   :root { --ink: #f3f1ea; --gold: #ffd152; --night: #0b1030; --mint: #7fe0a0; }
   * { box-sizing: border-box; }
@@ -21,7 +21,9 @@
 
   /* hero: the game's own night sky, the sleigh flying across, snow along the bottom */
   .hero { position: relative; overflow: hidden; text-align: center; padding: 48px 20px 70px;
-          background: url(sky.jpg) center / cover no-repeat, var(--night); }
+          background: url(fireworks.webp) center top / 1400px auto no-repeat,
+                      linear-gradient(rgba(52,12,104,.88), rgba(38,16,104,.55) 60%, rgba(38,16,104,.2)),
+                      url(sky.jpg) center / cover no-repeat, var(--night); }
   .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 64px;
                  background: url(snow.webp) center top / 1400px auto repeat-x; }
   .icon { width: 112px; height: 112px; border-radius: 25px; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
@@ -74,6 +76,8 @@
   footer { text-align: center; padding: 18px 20px 30px; font-size: .9rem; opacity: .8; }
   footer a { margin: 0 8px; }
   @media (prefers-reduced-motion: reduce) { .team { animation: none; } }
+  .edition { margin: 10px 0 0; font-weight: 900; font-size: 1.35rem; letter-spacing: .06em; text-transform: uppercase;
+             text-shadow: 0 0 14px #ff2896, 0 0 4px rgba(255,40,150,.8); }
   .vs { position: relative; z-index: 1; max-width: 420px; margin: 18px auto 0; padding: 18px; border-radius: 22px;
         background: rgba(8,12,40,.72); border: 1px solid rgba(255,209,82,.45); }
   .vs h2 { margin: 0; font-size: 1.45rem; overflow-wrap: anywhere; }
@@ -88,9 +92,10 @@
 <body>
 
 <header class="hero">
-  <img class="icon" src="icon.png" alt="Santa's Long Night app icon">
+  <img class="icon" src="icon-newyear.png" alt="Santa's Long Night app icon">
   <p class="kicker">SANTA'S</p>
   <h1>Long Night</h1>
+  <p class="edition">New Year's Edition</p>
 
   <div class="vs" id="challenge" hidden>
     <h2 id="who"></h2>
