@@ -6,28 +6,42 @@
 <title>Apps and games by Alex Gleyzer</title>
 <meta name="description" content="iPhone and Android apps and games by Alex Gleyzer: FlipCat Dash, Dino Rampage, Santa's Long Night and Text Shop.">
 <style>
-  :root { color-scheme: light dark; }
-  body { font-family: -apple-system, system-ui, sans-serif; max-width: 600px; margin: 0 auto 56px; padding: 12px 20px 0; line-height: 1.55; color: #1d1d1f; background: #fff; }
-  @media (prefers-color-scheme: dark) { body { color: #f5f5f7; background: #111; } .card { background: #1c1c1e !important; } p, .muted { color: #b0b0b5 !important; } }
-  h1 { font-size: 1.9em; margin: 0 0 4px; letter-spacing: -0.01em; }
-  .muted { color: #6e6e73; margin: 0 0 20px; }
-  .card { background: #f5f5f7; border-radius: 16px; padding: 20px 22px; margin-bottom: 16px; }
-  .card h2 { font-size: 1.25em; margin: 0 0 6px; }
-  .card p { margin: 0 0 10px; color: #424245; }
+  /* same night sky, fireworks and snow as the Santa's Long Night page */
+  :root { color-scheme: dark; --ink: #f3f1ea; --gold: #ffd152; --night: #0b1030; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, system-ui, sans-serif; line-height: 1.55; color: var(--ink); background: var(--night); }
+  .hero { position: relative; overflow: hidden; text-align: center; padding: 138px 20px 92px;
+          background: url(/santaslongnight/fireworks.svg) center top / 1400px auto no-repeat,
+                      linear-gradient(rgba(52,12,104,.88), rgba(38,16,104,.55) 60%, rgba(38,16,104,.2)),
+                      url(/santaslongnight/sky.jpg) center / cover no-repeat, var(--night); }
+  .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 64px;
+                 background: url(/santaslongnight/snow.webp) center top / 1400px auto repeat-x; }
+  @media (max-width: 600px) { .hero { padding-top: 90px; background-size: 900px auto, auto, cover; } }
+  h1 { margin: 0 auto; padding-bottom: .1em; max-width: 560px; font-size: clamp(2.1rem, 9vw, 3rem); line-height: 1.15; font-weight: 900;
+       background: linear-gradient(#fff6c8, var(--gold) 55%, #e0a21f); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .muted { margin: 10px auto 0; max-width: 440px; font-size: 1.05rem; text-shadow: 0 1px 6px rgba(8,12,40,.9); }
+  main { max-width: 600px; margin: 0 auto; padding: 24px 20px 0; }
+  .card { background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-radius: 18px; padding: 20px 22px; margin-bottom: 16px; }
+  .card h2 { font-size: 1.25em; margin: 0 0 6px; color: var(--gold); }
+  .card p { margin: 0 0 12px; }
   .cats { font-size: 0.95em; }
-  .btn { display: inline-block; background: #0071e3; color: #fff; text-decoration: none; padding: 8px 16px; border-radius: 980px; font-size: 0.95em; font-weight: 500; }
-  .btn.soon { background: #8e8e93; pointer-events: none; }
+  .btn { display: inline-block; background: #fff; color: #111; text-decoration: none; padding: 10px 16px; border-radius: 14px; font-size: 0.95em; font-weight: 700; }
   .links { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
   .store { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-  .store .btn { width: 170px; text-align: center; box-sizing: border-box; }
+  .store .btn { width: 170px; text-align: center; }
+  @media (max-width: 440px) { .links { gap: 10px; } .card { padding: 18px 16px; } .store .btn { width: 142px; padding: 10px 6px; font-size: .88em; } }
   .sublinks { display: flex; gap: 16px; }
-  .links a.plain, .card p a.plain { color: #0071e3; text-decoration: none; font-size: 0.95em; }
-  footer { margin-top: 36px; font-size: 0.85em; color: #8e8e93; }
+  a.plain { color: var(--gold); text-decoration: none; font-size: 0.95em; }
+  footer { text-align: center; padding: 18px 20px 30px; font-size: 0.85em; opacity: .75; }
 </style>
 </head>
 <body>
+<header class="hero">
   <h1>Apps and games by Alex Gleyzer</h1>
   <p class="muted">Hi, I'm Alex. I make simple games and apps in my free time. Here's what I have so far.</p>
+</header>
+
+<main>
 
   <div class="card">
     <h2>🎆 Santa's Long Night: New Year's Edition</h2>
@@ -78,6 +92,8 @@
     </div>
   </div>
 
-  <footer>© 2026 Alex Gleyzer</footer>
+</main>
+
+<footer>© 2026 Alex Gleyzer</footer>
 </body>
 </html>
