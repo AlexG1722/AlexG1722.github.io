@@ -74,6 +74,11 @@
   .share li { margin-bottom: 8px; }
   @media (max-width: 600px) { .share { grid-template-columns: 1fr; } }
 
+  .promo { text-align: center; margin: 0 0 30px; scroll-margin-top: 16px; }
+  .promo h2 { margin: 8px 0 14px; }
+  .promo video { display: block; width: 100%; height: auto; max-width: 320px; aspect-ratio: 9 / 16; margin: 0 auto; border-radius: 22px;
+                 background: #0b1030; border: 1px solid rgba(255,209,82,.35); box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+
   .cta { text-align: center; margin: 4px 0 0; }
   footer { text-align: center; padding: 18px 20px 30px; font-size: .9rem; opacity: .8; }
   footer a { margin: 0 8px; }
@@ -118,6 +123,15 @@
 </header>
 
 <main>
+  <section class="promo" id="video">
+    <h2>Watch the video</h2>
+    <video controls playsinline preload="none" poster="promo-poster.jpg" width="720" height="1280"
+           aria-label="24-second video of Santa's Long Night: New Year's Edition">
+      <source src="promo.mp4" type="video/mp4">
+      <a href="promo.mp4">Watch the video</a>
+    </video>
+  </section>
+
   <div class="cta">
     <a class="btn ghost" href="/">See my other apps and games →</a>
   </div>
