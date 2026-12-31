@@ -79,6 +79,13 @@
   .promo video { display: block; width: 100%; height: auto; max-width: 320px; aspect-ratio: 9 / 16; margin: 0 auto; border-radius: 22px;
                  background: #0b1030; border: 1px solid rgba(255,209,82,.35); box-shadow: 0 10px 30px rgba(0,0,0,.45); }
 
+  .player { position: relative; max-width: 320px; margin: 0 auto; }
+  .play { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; border-radius: 22px; background: none; cursor: pointer; }
+  .play[hidden] { display: none; }
+  .play svg { position: absolute; left: 50%; top: 76%; width: 84px; height: 84px; transform: translate(-50%, -50%);
+              filter: drop-shadow(0 6px 14px rgba(0,0,0,.5)); }
+  .play:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+
   .cta { text-align: center; margin: 4px 0 0; }
   footer { text-align: center; padding: 18px 20px 30px; font-size: .9rem; opacity: .8; }
   footer a { margin: 0 8px; }
@@ -125,12 +132,17 @@
 <main>
   <section class="promo" id="video">
     <h2>Watch the video</h2>
+    <div class="player">
     <video controls playsinline preload="none" poster="promo-poster.jpg" width="720" height="1280"
            aria-label="24-second video of Santa's Long Night: New Year's Edition">
       <source src="promo.mp4" type="video/mp4">
       <source src="promo.webm" type="video/webm">
       <a href="promo.mp4">Watch the video</a>
     </video>
+    <button class="play" type="button" aria-label="Play the video" hidden>
+      <svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="#ffd152"/><path d="M34 26v32l26-16z" fill="#1c0c3c"/></svg>
+    </button>
+    </div>
   </section>
 
   <div class="cta">
@@ -145,6 +157,20 @@
 </footer>
 
 <script>
+  // One big play button over the picture: a tap anywhere on it starts the video with sound.
+  (function () {
+    var video = document.querySelector(".promo video"), play = document.querySelector(".play");
+    video.controls = false;
+    play.hidden = false;
+    play.addEventListener("click", function () {
+      play.hidden = true;
+      video.controls = true;
+      video.focus();
+      var started = video.play();
+      if (started) started.catch(function () {});     // the video's own controls are there if it can't start
+    });
+  })();
+
   // Same line as in the game: a countdown in the last week of December, a greeting in the first of January.
   function line(now) {
     var year = now.getFullYear(), month = now.getMonth(), day = now.getDate();
