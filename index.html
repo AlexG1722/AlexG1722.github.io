@@ -10,11 +10,11 @@
   :root { color-scheme: dark; --ink: #f3f1ea; --gold: #ffd152; --night: #0b1030; }
   * { box-sizing: border-box; }
   body { margin: 0; font-family: -apple-system, system-ui, sans-serif; line-height: 1.55; color: var(--ink); background: var(--night); }
-  .hero { position: relative; overflow: hidden; text-align: center; padding: 138px 20px 92px;
+  .hero { position: relative; overflow: hidden; text-align: center; padding: 138px 20px 124px;
           background: url(/santaslongnight/fireworks.svg) center top / 1400px auto no-repeat,
                       linear-gradient(rgba(52,12,104,.88), rgba(38,16,104,.55) 60%, rgba(38,16,104,.2)),
                       url(/santaslongnight/sky.jpg) center / cover no-repeat, var(--night); }
-  .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 64px;
+  .hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 96px;
                  background: url(/santaslongnight/snow.webp) center top / 1400px auto repeat-x; }
   @media (max-width: 600px) { .hero { padding-top: 90px; background-size: 900px auto, auto, cover; } }
   h1 { margin: 0 auto; padding-bottom: .1em; max-width: 560px; font-size: clamp(2.1rem, 9vw, 3rem); line-height: 1.15; font-weight: 900;
@@ -26,11 +26,16 @@
   .card p { margin: 0 0 14px; line-height: 2; }
   .cats { font-size: 0.95em; }
   .btn { display: inline-block; background: #fff; color: #111; text-decoration: none; padding: 10px 16px; border-radius: 14px; font-size: 0.95em; font-weight: 700; }
-  .links { display: flex; gap: 14px; align-items: flex-start; flex-wrap: wrap; }
+  /* two equal columns, so the buttons line up in every card and reach the card's edge */
+  .links, .more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  .more { margin-bottom: 14px; }
+  .more a { text-align: center; padding: 9px 6px; border: 1px solid rgba(255,209,82,.5); border-radius: 14px;
+            color: var(--gold); text-decoration: none; font-size: .95em; font-weight: 700; white-space: nowrap; }
   .store { display: flex; flex-direction: column; align-items: center; gap: 8px; }
-  .store .btn { width: 170px; text-align: center; }
-  @media (max-width: 440px) { .links { gap: 10px; } .card { padding: 18px 16px; } .store .btn { width: 142px; padding: 10px 6px; font-size: .88em; } }
+  .store .btn { width: 100%; text-align: center; white-space: nowrap; }
+  @media (max-width: 440px) { .links, .more { gap: 10px; } .card { padding: 18px 16px; } .store .btn, .more a { padding: 10px 4px; font-size: .88em; } }
   .sublinks { display: flex; gap: 16px; }
+  @media (max-width: 360px) { .links, .more { gap: 8px; } .store .btn, .more a { font-size: .78em; } .sublinks { gap: 8px; } .sublinks a.plain { font-size: .85em; } }
   a.plain { color: var(--gold); text-decoration: none; font-size: 0.95em; }
   footer { text-align: center; padding: 18px 20px 30px; font-size: 0.85em; opacity: .75; }
 </style>
@@ -45,7 +50,8 @@
 
   <div class="card">
     <h2>🎆 Santa's Long Night: New Year's Edition</h2>
-    <p>You're Santa, flying over a town at night. Tap to drop party poppers down the chimneys. You can also race a friend for 60 seconds. The game has a Christmas version too, with presents instead of party poppers. There's a button for it on the game's first screen. <a class="plain" href="/santaslongnight/">See the game</a> · <a class="plain" href="/santaslongnight/#video">Watch the video</a></p>
+    <p>You're Santa, flying over a town at night. Tap to drop party poppers down the chimneys. You can also race a friend for 60 seconds. The game has a Christmas version too, with presents instead of party poppers. There's a button for it on the game's first screen.</p>
+    <div class="more"><a href="/santaslongnight/#video">▶&#xFE0E; Watch the video</a><a href="/santaslongnight/">See the game</a></div>
     <div class="links">
       <div class="store">
         <a class="btn" href="https://apps.apple.com/us/app/santas-long-night/id6842242959">Get it for iPhone</a>
