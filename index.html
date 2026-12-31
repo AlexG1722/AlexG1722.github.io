@@ -26,11 +26,12 @@
   .card p { margin: 0 0 14px; line-height: 2; }
   .cats { font-size: 0.95em; }
   .btn { display: inline-block; background: #fff; color: #111; text-decoration: none; padding: 10px 16px; border-radius: 14px; font-size: 0.95em; font-weight: 700; }
-  /* two equal columns, so the buttons line up in every card and reach the card's edge */
+  /* two stores: two equal columns that reach the card's edge */
   .links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-  /* the Santa card: the video next to the text, or under it on phones; the download buttons come right after */
+  /* a card with a video: the video next to the text, or under it on phones; the download buttons come right after */
   .game { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 22px; align-items: start; margin-bottom: 18px; }
   .game p { margin: 0; }
+  .game p + p { margin-top: 10px; }
   @media (max-width: 560px) { .game { grid-template-columns: 1fr; gap: 14px; } }
   .player { position: relative; width: 100%; max-width: 230px; margin: 0 auto; }
   .player video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 18px; background: var(--night);
@@ -40,6 +41,7 @@
   .play svg { position: absolute; left: 50%; top: 76%; width: 64px; height: 64px; transform: translate(-50%, -50%);
               filter: drop-shadow(0 6px 14px rgba(0,0,0,.5)); }
   .play:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+  .links .store:only-child { grid-column: 1 / -1; }      /* only one store: a full-width button */
   .store { display: flex; flex-direction: column; align-items: center; gap: 8px; }
   .store .btn { width: 100%; text-align: center; white-space: nowrap; }
   @media (max-width: 440px) { .links { gap: 10px; } .card { padding: 18px 16px; } .store .btn { padding: 10px 4px; font-size: .88em; } }
@@ -67,7 +69,7 @@
           <source src="/santaslongnight/promo.mp4" type="video/mp4">
           <source src="/santaslongnight/promo.webm" type="video/webm">
         </video>
-        <button class="play" type="button" aria-label="Play the video" hidden>
+        <button class="play" type="button" aria-label="Play the Santa's Long Night video" hidden>
           <svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="#ffd152"/><path d="M34 26v32l26-16z" fill="#1c0c3c"/></svg>
         </button>
       </div>
@@ -86,7 +88,21 @@
 
   <div class="card">
     <h2>✏️ Text Shop</h2>
-    <p>Change the words in a photo. Tap the text, type something new, and it tries to match the original font. You can also move text or erase it. Your photos stay on your iPhone.</p>
+    <div class="game">
+      <div>
+        <p>Change the words in a photo. Tap the text, type something new, and it tries to match the original font. You can also move text or erase it. Your photos stay on your iPhone.</p>
+      </div>
+      <div class="player">
+        <video controls playsinline preload="none" poster="/videos/text-shop.jpg" width="720" height="1280"
+               aria-label="23-second video of Text Shop">
+          <source src="/videos/text-shop.mp4" type="video/mp4">
+          <source src="/videos/text-shop.webm" type="video/webm">
+        </video>
+        <button class="play" type="button" aria-label="Play the Text Shop video" hidden>
+          <svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="#ffd152"/><path d="M34 26v32l26-16z" fill="#1c0c3c"/></svg>
+        </button>
+      </div>
+    </div>
     <div class="links">
       <div class="store">
         <a class="btn" href="https://apps.apple.com/us/app/text-shop/id6838250269">Get it for iPhone</a>
@@ -97,7 +113,21 @@
 
   <div class="card">
     <h2>🦖 Dino Rampage</h2>
-    <p>You're a dinosaur, and you charge into monsters to take them out. There are 60 levels, and you get superpowers like laser breath.</p>
+    <div class="game">
+      <div>
+        <p>You're a dinosaur, and you charge into monsters to take them out. There are 60 levels, and you get superpowers like laser breath.</p>
+      </div>
+      <div class="player">
+        <video controls playsinline preload="none" poster="/videos/dino-rampage.jpg" width="720" height="1280"
+               aria-label="24-second video of Dino Rampage">
+          <source src="/videos/dino-rampage.mp4" type="video/mp4">
+          <source src="/videos/dino-rampage.webm" type="video/webm">
+        </video>
+        <button class="play" type="button" aria-label="Play the Dino Rampage video" hidden>
+          <svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="#ffd152"/><path d="M34 26v32l26-16z" fill="#1c0c3c"/></svg>
+        </button>
+      </div>
+    </div>
     <div class="links">
       <div class="store">
         <a class="btn" href="https://apps.apple.com/us/app/dino-rampage/id6834242761">Get it for iPhone</a>
@@ -108,8 +138,22 @@
 
   <div class="card">
     <h2>🐱 FlipCat Dash</h2>
-    <p>Your cat runs, and you tap to flip between the floor and the ceiling so it doesn't hit anything. There are bosses to beat and more cats to unlock.</p>
-    <p class="cats">The cats in the game are my real cats: Miso, Mocha, Bluey, Batman, Tigger and Bingo.</p>
+    <div class="game">
+      <div>
+        <p>Your cat runs, and you tap to flip between the floor and the ceiling so it doesn't hit anything. There are bosses to beat and more cats to unlock.</p>
+        <p class="cats">The cats in the game are my real cats: Miso, Mocha, Bluey, Batman, Tigger and Bingo.</p>
+      </div>
+      <div class="player">
+        <video controls playsinline preload="none" poster="/videos/flipcat-dash.jpg" width="720" height="1280"
+               aria-label="24-second video of FlipCat Dash">
+          <source src="/videos/flipcat-dash.mp4" type="video/mp4">
+          <source src="/videos/flipcat-dash.webm" type="video/webm">
+        </video>
+        <button class="play" type="button" aria-label="Play the FlipCat Dash video" hidden>
+          <svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="#ffd152"/><path d="M34 26v32l26-16z" fill="#1c0c3c"/></svg>
+        </button>
+      </div>
+    </div>
     <div class="links">
       <div class="store">
         <a class="btn" id="flipcat-link" href="https://apps.apple.com/us/app/flipcatdash/id6834040575">Get it for iPhone</a>
@@ -122,17 +166,27 @@
 
 <footer>© 2026 Alex Gleyzer</footer>
 <script>
-  // One big play button over the picture: a tap anywhere on it starts the video with sound.
+  // One big play button over each picture: a tap anywhere on it starts that video with sound.
+  // Starting one video pauses the others.
   (function () {
-    var video = document.querySelector(".player video"), play = document.querySelector(".play");
-    video.controls = false;
-    play.hidden = false;
-    play.addEventListener("click", function () {
-      play.hidden = true;
-      video.controls = true;
-      video.focus();
-      var started = video.play();
-      if (started) started.catch(function () {});     // the video's own controls are there if it can't start
+    var players = document.querySelectorAll(".player");
+    players.forEach(function (player) {
+      var video = player.querySelector("video"), play = player.querySelector(".play");
+      video.controls = false;
+      play.hidden = false;
+      play.addEventListener("click", function () {
+        play.hidden = true;
+        video.controls = true;
+        video.focus();
+        var started = video.play();
+        if (started) started.catch(function () {});     // the video's own controls are there if it can't start
+      });
+      video.addEventListener("play", function () {
+        players.forEach(function (other) {
+          var v = other.querySelector("video");
+          if (v !== video) v.pause();
+        });
+      });
     });
   })();
 </script>
