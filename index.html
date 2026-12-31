@@ -27,15 +27,24 @@
   .cats { font-size: 0.95em; }
   .btn { display: inline-block; background: #fff; color: #111; text-decoration: none; padding: 10px 16px; border-radius: 14px; font-size: 0.95em; font-weight: 700; }
   /* two equal columns, so the buttons line up in every card and reach the card's edge */
-  .links, .more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
-  .more { margin-bottom: 14px; }
-  .more a { text-align: center; padding: 9px 6px; border: 1px solid rgba(255,209,82,.5); border-radius: 14px;
-            color: var(--gold); text-decoration: none; font-size: .95em; font-weight: 700; white-space: nowrap; }
+  .links { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+  /* the Santa card: the video next to the text, or under it on phones; the download buttons come right after */
+  .game { display: grid; grid-template-columns: minmax(0, 1fr) 210px; gap: 22px; align-items: start; margin-bottom: 18px; }
+  .game p { margin: 0; }
+  @media (max-width: 560px) { .game { grid-template-columns: 1fr; gap: 14px; } }
+  .player { position: relative; width: 100%; max-width: 230px; margin: 0 auto; }
+  .player video { display: block; width: 100%; height: auto; aspect-ratio: 9 / 16; border-radius: 18px; background: var(--night);
+                  border: 1px solid rgba(255,209,82,.35); }
+  .play { position: absolute; inset: 0; width: 100%; padding: 0; border: 0; border-radius: 18px; background: none; cursor: pointer; }
+  .play[hidden] { display: none; }
+  .play svg { position: absolute; left: 50%; top: 76%; width: 64px; height: 64px; transform: translate(-50%, -50%);
+              filter: drop-shadow(0 6px 14px rgba(0,0,0,.5)); }
+  .play:focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
   .store { display: flex; flex-direction: column; align-items: center; gap: 8px; }
   .store .btn { width: 100%; text-align: center; white-space: nowrap; }
-  @media (max-width: 440px) { .links, .more { gap: 10px; } .card { padding: 18px 16px; } .store .btn, .more a { padding: 10px 4px; font-size: .88em; } }
+  @media (max-width: 440px) { .links { gap: 10px; } .card { padding: 18px 16px; } .store .btn { padding: 10px 4px; font-size: .88em; } }
   .sublinks { display: flex; gap: 16px; }
-  @media (max-width: 360px) { .links, .more { gap: 8px; } .store .btn, .more a { font-size: .78em; } .sublinks { gap: 8px; } .sublinks a.plain { font-size: .85em; } }
+  @media (max-width: 360px) { .links { gap: 8px; } .store .btn { font-size: .78em; } .sublinks { gap: 8px; } .sublinks a.plain { font-size: .85em; } }
   a.plain { color: var(--gold); text-decoration: none; font-size: 0.95em; }
   footer { text-align: center; padding: 18px 20px 30px; font-size: 0.85em; opacity: .75; }
 </style>
@@ -50,8 +59,19 @@
 
   <div class="card">
     <h2>🎆 Santa's Long Night: New Year's Edition</h2>
-    <p>You're Santa, flying over a town at night. Tap to drop party poppers down the chimneys. You can also race a friend for 60 seconds. The game has a Christmas version too, with presents instead of party poppers. There's a button for it on the game's first screen.</p>
-    <div class="more"><a href="/santaslongnight/#video">▶&#xFE0E; Watch the video</a><a href="/santaslongnight/">See the game</a></div>
+    <div class="game">
+      <p>You're Santa, flying over a town at night. Tap to drop party poppers down the chimneys. You can also race a friend for 60 seconds. The game has a Christmas version too, with presents instead of party poppers. There's a button for it on the game's first screen.</p>
+      <div class="player">
+        <video controls playsinline preload="none" poster="/santaslongnight/promo-poster.jpg" width="720" height="1280"
+               aria-label="24-second video of Santa's Long Night: New Year's Edition">
+          <source src="/santaslongnight/promo.mp4" type="video/mp4">
+          <source src="/santaslongnight/promo.webm" type="video/webm">
+        </video>
+        <button class="play" type="button" aria-label="Play the video" hidden>
+          <svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="#ffd152"/><path d="M34 26v32l26-16z" fill="#1c0c3c"/></svg>
+        </button>
+      </div>
+    </div>
     <div class="links">
       <div class="store">
         <a class="btn" href="https://apps.apple.com/us/app/santas-long-night/id6842242959">Get it for iPhone</a>
@@ -101,5 +121,20 @@
 </main>
 
 <footer>© 2026 Alex Gleyzer</footer>
+<script>
+  // One big play button over the picture: a tap anywhere on it starts the video with sound.
+  (function () {
+    var video = document.querySelector(".player video"), play = document.querySelector(".play");
+    video.controls = false;
+    play.hidden = false;
+    play.addEventListener("click", function () {
+      play.hidden = true;
+      video.controls = true;
+      video.focus();
+      var started = video.play();
+      if (started) started.catch(function () {});     // the video's own controls are there if it can't start
+    });
+  })();
+</script>
 </body>
 </html>
